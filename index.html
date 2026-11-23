@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa de Proyectos (EPSG:32719)</title>
+    
+    <!-- Estilos de Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Estilos del proyecto -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/componentes.css">
+</head>
+
+<body>
+
+    <!-- Mapa -->
+    <div id="map"></div>
+
+    <!-- Fondo oscurecido -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ==========================================
+         1. PANEL PRINCIPAL DEL PROYECTO
+         ========================================== -->
+    <div class="panel" id="infoPanel">
+        <button class="close-btn" id="btnCerrarInfo">X</button>
+        
+        <div class="layout-maestro">
+            <!-- Barra superior -->
+            <div class="caja barra-titulo">
+                <div class="barra-titulo-contenido">
+                    <h2 id="boxTitulo">Nombre del Proyecto</h2>
+                    <img src="img/logo_flow.png" alt="Los Pelambres" class="logo-empresa">
+                </div>
+                <div class="franja-colores">
+                    <span style="background: #007a8c;"></span>
+                    <span style="background: #5cc6c7;"></span>
+                    <span style="background: #d31f26;"></span>
+                    <span style="background: #e5a100;"></span>
+                </div>
+            </div>
+
+            <!-- Zona central de 2 columnas -->
+            <div class="zona-central">
+                <div class="col-izq">
+                    <div class="caja">
+                        <h3 class="caja-titulo">Descripción</h3>
+                        <div class="caja-cuerpo" id="boxIzqArriba"></div>
+                    </div>
+
+                    <div class="caja">
+                        <h3 class="caja-titulo">Costos</h3>
+                        <div class="caja-cuerpo" id="boxIzqAbajo"></div>
+                    </div>
+                </div>
+
+                <div class="col-der">
+                    <div class="caja">
+                        <h3 class="caja-titulo">Objetivos</h3>
+                        <div class="caja-cuerpo" id="boxDerArriba"></div>
+                    </div>
+
+                    <div class="caja">
+                        <h3 class="caja-titulo">Exigencias Ambientales</h3>
+                        <div class="caja-cuerpo" id="boxDerAbajo"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Caja inferior completa -->
+            <div class="caja">
+                <h3 class="caja-titulo">Estado y Seguimiento</h3>
+                <div class="caja-cuerpo">
+                    <span id="boxInferior"></span>
+                    <a href="#" id="linkStatus" class="link-status">Ver infografía de status &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         2. VENTANA REUTILIZABLE DE STATUS MENSUAL
+         ========================================== -->
+    <div class="panel panel-status" id="statusPanel">
+        <button class="close-btn" id="btnCerrarStatus">X</button>
+        
+        <div class="layout-maestro">
+            <!-- Barra superior reciclada + selector de mes -->
+            <div class="caja barra-titulo">
+                <div class="barra-titulo-contenido">
+                    <h2 id="statusTitulo">Status del Proyecto</h2>
+                    <select id="selectorMes" class="selector-mes"></select>
+                </div>
+                <div class="franja-colores">
+                    <span style="background: #007a8c;"></span>
+                    <span style="background: #5cc6c7;"></span>
+                    <span style="background: #d31f26;"></span>
+                    <span style="background: #e5a100;"></span>
+                </div>
+            </div>
+
+            <!-- Zona central reciclada -->
+            <div class="zona-central">
+                <div class="caja">
+                    <h3 class="caja-titulo">Avance General</h3>
+                    <div class="caja-cuerpo" id="statusAvance"></div>
+                </div>
+
+                <div class="caja">
+                    <h3 class="caja-titulo">Hitos del Período</h3>
+                    <div class="caja-cuerpo" id="statusHitos"></div>
+                </div>
+            </div>
+
+            <!-- Caja inferior reciclada -->
+            <div class="caja">
+                <h3 class="caja-titulo">Observaciones</h3>
+                <div class="caja-cuerpo" id="statusObservaciones"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Librerías externas -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
+    
+    <!-- Módulos del proyecto (en orden de dependencia) -->
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/paneles.js"></script>
+    <script src="js/mapa.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+#map {
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 900;
+}
+
+.overlay.active {
+    display: block;
+}
+
+/* Base de ventanas flotantes */
+.panel {
+    display: none;
+    position: fixed;
+    inset: 2.5%;
+    background: var(--fondo-panel);
+    border: 1px solid var(--borde-caja);
+    border-radius: 12px;
+    padding: 20px;
+    z-index: 1000;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+}
+
+.panel.active {
+    display: block;
+}
+
+/* Segunda capa (Status mensual) */
+.panel-status {
+    inset: 5%;
+    z-index: 1100;
+    background: var(--fondo-panel-status);
+    border: 1px solid var(--color-primario);
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.65);
+}
+
+/* Estructura interna de la infografía */
+.layout-maestro {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: var(--espaciado);
+}
+
+.zona-central {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espaciado);
+    flex: 1;
+    min-height: 0;
+}
+
+.col-izq,
+.col-der {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado);
+    min-height: 0;
+}

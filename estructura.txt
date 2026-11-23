@@ -1,0 +1,14 @@
+mi-dashboard/
+├── index.html
+├── img/
+│   └── logo_flow.png
+├── css/
+│   ├── variables.css
+│   ├── layout.css
+│   └── componentes.css
+└── js/
+    ├── config.js
+    ├── data.js
+    ├── paneles.js
+    ├── mapa.js
+    └── app.js
