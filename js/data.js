@@ -9,6 +9,12 @@ const proyectos = [
         objetivo: "Asegurar el control hídrico y cumplimiento normativo en cuenca alta.",
         exigencias: "RCA N° 124 vigente — Monitoreo trimestral de calidad de aguas.",
         estado: "En ejecución",
+        etapas: [
+            { nombre: "Ingeniería", inicio: "2025-06-01", fin: "2026-08-15" },
+            { nombre: "Permisos", inicio: "2026-07-15", fin: "2026-10-01" },
+            { nombre: "Construcción", inicio: "2026-09-15", fin: "2027-01-20" },
+            { nombre: "Puesta en Marcha", inicio: "2027-01-10", fin: "2027-03-01" }
+        ],
         historialStatus: [
             {
                 mes: "Noviembre 2026",

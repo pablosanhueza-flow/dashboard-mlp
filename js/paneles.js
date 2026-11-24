@@ -13,12 +13,15 @@ function openPanel(proyecto) {
     setTexto('boxDerArriba', `Objetivos: ${proyecto.objetivo}`);
     setTexto('boxDerAbajo', `Exigencias Ambientales: ${proyecto.exigencias}`);
 
+    // Dibuja el gráfico SVG automáticamente para este proyecto:
+    dibujarGraficoEtapas('graficoEtapas', proyecto.etapas);
+
     const boxInf = document.getElementById('boxInferior');
     boxInf.innerHTML = proyecto.estado ? `Estado: ${proyecto.estado}<br>` : '';
 
     const link = document.getElementById('linkStatus');
     if (proyecto.historialStatus && proyecto.historialStatus.length > 0) {
-        link.innerHTML = `Ver status (${proyecto.historialStatus[0].mes}) &rarr;`;
+        link.innerHTML = `Ver status (${proyecto.historialStatus[0].mes})`;
     } else {
         link.innerHTML = 'Ver infografía de status &rarr;';
     }
@@ -35,6 +38,9 @@ function abrirStatus() {
 
     setTexto('statusTitulo', `Status: ${proyectoActual.nombre}`);
 
+    // Llama al módulo de gráfico usando las etapas del proyecto actual
+    dibujarGraficoEtapas('graficoEtapas', proyectoActual.etapas);
+
     if (proyectoActual.historialStatus && proyectoActual.historialStatus.length > 0) {
         proyectoActual.historialStatus.forEach((reporte, indice) => {
             const opcion = document.createElement('option');
@@ -48,7 +54,7 @@ function abrirStatus() {
         selector.style.display = 'none';
         setTexto('statusAvance', '');
         setTexto('statusHitos', '');
-        setTexto('statusObservaciones', '');
+        // setTexto('statusObservaciones', '');
     }
 
     document.getElementById('statusPanel').classList.add('active');
@@ -60,7 +66,7 @@ function cargarMesStatus(indice) {
 
     setTexto('statusAvance', reporte.avance);
     setTexto('statusHitos', reporte.hitos);
-    setTexto('statusObservaciones', reporte.observaciones);
+    // setTexto('statusObservaciones', reporte.observaciones);
 }
 
 function cerrarStatus() {
