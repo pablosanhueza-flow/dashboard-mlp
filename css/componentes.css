@@ -23,15 +23,15 @@
 .caja {
     display: flex;
     flex-direction: column;
+    flex: 1;
+    min-height: 0;
     background: var(--fondo-caja);
     border: 1px solid var(--borde-caja);
     border-radius: var(--radio-borde);
     overflow: hidden;
-    flex: 1;
-    min-height: 0;
 }
 
-/* Barra superior reciclable */
+/* Barra superior */
 .barra-titulo {
     flex: 0 0 auto;
     background: var(--fondo-header);
@@ -41,22 +41,51 @@
 .barra-titulo-contenido {
     display: flex;
     align-items: center;
+    gap: 16px;
+    padding: 12px 36px 12px 16px;
     background: var(--fondo-caja);
-    justify-content: space-between;
-    padding: 12px 48px 12px 16px;
-    gap: 15px;
+}
+
+.grupo-titulo-status {
+    display: flex;
+    align-items: baseline; /* Mantiene título y enlace en la misma fila horizontal */
+    gap: 18px;
+    min-width: 0px;
+    white-space: nowrap;
 }
 
 .barra-titulo h2 {
-    margin: 0;
+    margin: 0px;
+    padding: 0px;
     color: var(--texto-claro);
-    font-size: 1.3em;
+    font-size: 1.5em;
     font-weight: 700;
 }
 
+/* Enlace de estado */
+.link-status {
+    position: relative;
+    top: 2px; 
+    color: var(--color-acento);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.link-status:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Logo corporativo */
 .logo-empresa {
-    height: 36px;
-    object-fit: contain;
+    display: block;
+    width: auto;
+    height: 48px;   /* 56 px es lo maximo */
+    margin-left: auto;
+    margin-top: -12px;    /* Compensa el padding-top de 12px */
+    margin-bottom: -12px; /* Compensa el padding-bottom de 12px */
 }
 
 .franja-colores {
@@ -84,23 +113,10 @@
     overflow-y: auto;
 }
 
-/* Enlace hacia segunda infografía */
-.link-status {
-    display: inline-block;
-    margin-top: 0px;
-    color: var(--color-acento);
-    font-weight: 700;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.link-status:hover {
-    color: #ffffff;
-    text-decoration: underline;
-}
 
 /* Desplegable de meses */
 .selector-mes {
+    margin-left: auto;
     padding: 6px 12px;
     border: 2px solid var(--color-primario);
     border-radius: 6px;
@@ -109,4 +125,18 @@
     font-weight: 700;
     font-size: 0.95em;
     cursor: pointer;
+}
+
+/* Tablas Costo */
+.fila-costo {
+    display: grid;
+    grid-template-columns: 190px auto; /* Ancho fijo para la etiqueta y el resto para el monto */
+    gap: 12px;
+    align-items: baseline;
+    margin-bottom: 4px;
+}
+
+.resaltado {
+  font-weight: 700;
+  color: var(--color-acento);
 }

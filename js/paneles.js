@@ -9,15 +9,15 @@ function openPanel(proyecto) {
 
     setTexto('boxTitulo', proyecto.nombre);
     setTexto('boxIzqArriba', proyecto.descripcion);
-    setTexto('boxIzqAbajo', `Costos: ${proyecto.costos}`);
-    setTexto('boxDerArriba', `Objetivos: ${proyecto.objetivo}`);
-    setTexto('boxDerAbajo', `Exigencias Ambientales: ${proyecto.exigencias}`);
+    // setTexto('boxIzqAbajo', `${proyecto.costos}`);
+    setTexto('boxDerArriba', `${proyecto.objetivo}`);
+    setTexto('boxDerAbajo', `${proyecto.exigencias}`);
 
     // Dibuja el gráfico SVG automáticamente para este proyecto:
     dibujarGraficoEtapas('graficoEtapas', proyecto.etapas);
 
-    const boxInf = document.getElementById('boxInferior');
-    boxInf.innerHTML = proyecto.estado ? `Estado: ${proyecto.estado}<br>` : '';
+    // const boxInf = document.getElementById('boxInferior');
+    // boxInf.innerHTML = proyecto.estado ? `Estado: ${proyecto.estado}<br>` : '';
 
     const link = document.getElementById('linkStatus');
     if (proyecto.historialStatus && proyecto.historialStatus.length > 0) {
@@ -26,6 +26,7 @@ function openPanel(proyecto) {
         link.innerHTML = 'Ver infografía de status &rarr;';
     }
 
+    document.getElementById('boxIzqAbajo').innerHTML = `${proyecto.costos}`;
     document.getElementById('infoPanel').classList.add('active');
     document.getElementById('overlay').classList.add('active');
 }
