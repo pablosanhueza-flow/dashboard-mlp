@@ -8,7 +8,7 @@
     /* Fondos y superficies */
     --fondo-panel: #141b24;
     --fondo-panel-status: #1a222d;
-    --fondo-caja: #1e2736;
+    --fondo-caja: rgba(30, 39, 54, 1);
     --fondo-caja-titulo: rgba(0, 122, 140, 0.25);
     --fondo-header: #ffffff;
 

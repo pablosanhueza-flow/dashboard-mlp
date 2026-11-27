@@ -16,6 +16,9 @@ function openPanel(proyecto) {
     // Dibuja el gráfico SVG automáticamente para este proyecto:
     dibujarGraficoEtapas('graficoEtapas', proyecto.etapas);
 
+    // Pinta las imágenes de "Registro Fotográfico" para este proyecto:
+    mostrarFotosProyecto(proyecto);
+
     // const boxInf = document.getElementById('boxInferior');
     // boxInf.innerHTML = proyecto.estado ? `Estado: ${proyecto.estado}<br>` : '';
 
@@ -25,6 +28,8 @@ function openPanel(proyecto) {
     } else {
         link.innerHTML = 'Ver infografía de status &rarr;';
     }
+
+
 
     document.getElementById('boxIzqAbajo').innerHTML = `${proyecto.costos}`;
     document.getElementById('infoPanel').classList.add('active');

@@ -23,8 +23,8 @@ function dibujarGraficoEtapas(idContenedor, etapas) {
     
     // De nuestros 1000 puntos imaginarios, 250 son para texto y 750 para las barras
     const anchoTotal = 1000;
-    const anchoTexto = 250;
-    const anchoBarras = 750;
+    const anchoTexto = 200;
+    const anchoBarras = 800;
 
     // 3. Generar las filas (etiquetas y barras)
     let elementosSVG = '';
@@ -42,7 +42,7 @@ function dibujarGraficoEtapas(idContenedor, etapas) {
 
         elementosSVG += `
             <!-- Texto de la etapa -->
-            <text x="0" y="${yFila + 20}" fill="#f1f5f9" font-size="14" font-family="sans-serif">${etapa.nombre}</text>
+            <text x="0" y="${yFila + 20}" fill="#f1f5f9" font-size="10" font-family="sans-serif">${etapa.nombre}</text>
             
             <!-- Carril de fondo oscuro -->
             <rect x="${anchoTexto}" y="${yFila + 5}" width="${anchoBarras}" height="18" fill="rgba(255,255,255,0.05)" rx="4" />
